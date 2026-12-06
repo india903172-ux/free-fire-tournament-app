@@ -324,7 +324,11 @@ fun TournamentMatchCard(
                     )
                 }
                 Text(
-                    text = "${tournament.maxPlayers - tournament.joinedCount} Spots Left",
+                    text = if (isFull) {
+                        "MATCH FULL (0 Spots Left)"
+                    } else {
+                        "${tournament.maxPlayers - tournament.joinedCount} Spots Left"
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = if (isFull) CrimsonEmber else EmeraldNeon
                 )
