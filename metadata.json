@@ -1,0 +1,6 @@
+{
+  "name": "Free Fire Tournament",
+  "description": "Free Fire Tournament esports platform with Battle Royale, Lone Wolf, and Craftland solo matches, coin wallet, UPI/QR deposits, withdrawals, offline room push notifications, and admin control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
