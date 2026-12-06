@@ -17,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WithdrawRequestEntity::class,
         AppConfigEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -37,13 +37,19 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("UPDATE tournaments SET maxPlayers = 2 WHERE mode IN ('LONE_WOLF', 'CRAFTLAND')")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "ff_tiger_arena.db"
-                ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
             }
         }
     }
@@ -89,7 +95,7 @@ object TournamentSeedData {
             maxPlayers = 30
         ),
 
-        // B) LONE WOLF (Only Booyah)
+        // B) LONE WOLF (Only Booyah - Max 2 Players)
         TournamentEntity(
             id = 5,
             mode = TournamentMode.LONE_WOLF.name,
@@ -97,7 +103,7 @@ object TournamentSeedData {
             entryCoins = 8,
             perKillCoins = 0,
             booyahCoins = 12,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 6,
@@ -106,7 +112,7 @@ object TournamentSeedData {
             entryCoins = 10,
             perKillCoins = 0,
             booyahCoins = 15,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 7,
@@ -115,7 +121,7 @@ object TournamentSeedData {
             entryCoins = 14,
             perKillCoins = 0,
             booyahCoins = 21,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 8,
@@ -124,10 +130,10 @@ object TournamentSeedData {
             entryCoins = 20,
             perKillCoins = 0,
             booyahCoins = 30,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
 
-        // C) CRAFTLAND (Only Booyah)
+        // C) CRAFTLAND (Only Booyah - Max 2 Players)
         TournamentEntity(
             id = 9,
             mode = TournamentMode.CRAFTLAND.name,
@@ -135,7 +141,7 @@ object TournamentSeedData {
             entryCoins = 8,
             perKillCoins = 0,
             booyahCoins = 12,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 10,
@@ -144,7 +150,7 @@ object TournamentSeedData {
             entryCoins = 10,
             perKillCoins = 0,
             booyahCoins = 15,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 11,
@@ -153,7 +159,7 @@ object TournamentSeedData {
             entryCoins = 14,
             perKillCoins = 0,
             booyahCoins = 21,
-            maxPlayers = 30
+            maxPlayers = 2
         ),
         TournamentEntity(
             id = 12,
@@ -162,7 +168,7 @@ object TournamentSeedData {
             entryCoins = 20,
             perKillCoins = 0,
             booyahCoins = 30,
-            maxPlayers = 30
+            maxPlayers = 2
         )
     )
 }

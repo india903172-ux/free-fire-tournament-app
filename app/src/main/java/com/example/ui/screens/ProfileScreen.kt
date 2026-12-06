@@ -188,7 +188,7 @@ fun ProfileScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Tournament Rules", style = MaterialTheme.typography.titleSmall, color = AmberGold)
                     }
-                    Text("• Solo Only matches, Max 30 players per room.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                    Text("• Solo Only matches: Battle Royale (Max 30), Lone Wolf & Craftland (Max 2).", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                     Text("• 1 Coin = 1 Rupee • Min Add: 10 Coins • Min Withdraw: 50 Coins.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                     Text("• Withdrawals via Play Store Redeem Code or Paytm/UPI (Approval within 24 Hours).", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                     Text("• Matches remain Upcoming 8 PM until Admin publishes Room ID & Password.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)

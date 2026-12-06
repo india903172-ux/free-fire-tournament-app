@@ -276,7 +276,11 @@ private fun ArenaHeroCard(selectedMode: TournamentMode) {
                 border = BorderStroke(1.dp, TigerOrange)
             ) {
                 Text(
-                    text = "SOLO TOURNAMENTS • MAX 30 PLAYERS",
+                    text = if (selectedMode == TournamentMode.BATTLE_ROYALE) {
+                        "SOLO TOURNAMENTS • MAX 30 PLAYERS"
+                    } else {
+                        "SOLO 1v1 • MAX 2 PLAYERS"
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     color = TigerOrange,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

@@ -335,11 +335,12 @@ class TournamentRepository(
     }
 
     suspend fun resetTournament(tournamentId: Int): RepoResult<String> {
+        val maxPlayers = tournamentDao.getTournamentById(tournamentId)?.maxPlayers ?: 30
         db.withTransaction {
             entryDao.deleteEntriesForTournament(tournamentId)
             tournamentDao.resetTournament(tournamentId)
         }
-        return RepoResult.Success("Tournament reset to Upcoming 8 PM (0/30 slots).")
+        return RepoResult.Success("Tournament reset to Upcoming 8 PM (0/$maxPlayers slots).")
     }
 
     suspend fun approveDeposit(depositId: Long): RepoResult<String> {

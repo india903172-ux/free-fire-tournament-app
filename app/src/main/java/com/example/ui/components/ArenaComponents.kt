@@ -456,7 +456,7 @@ fun TournamentMatchCard(
                     Text(
                         text = when {
                             status == TournamentStatus.COMPLETED -> "MATCH COMPLETED"
-                            isFull -> "SLOTS FULL (30/30)"
+                            isFull -> "SLOTS FULL (${tournament.joinedCount}/${tournament.maxPlayers})"
                             else -> "JOIN SOLO • ${tournament.entryCoins} COINS (₹${tournament.entryCoins})"
                         },
                         style = MaterialTheme.typography.labelLarge
